@@ -1,0 +1,95 @@
+
+/* ===== OAA Stage 3A design system =====
+Tokens: --bg --panel --line --text --muted --accent(--red) --font --r-card --r-ctl.
+Crystal Intelligence = rules scoped to html[data-theme=crystal]. OAA Eclipse = stage2.css, unchanged. */
+html[data-onb="1"] .wrap,html[data-onb="1"] .bnav,html[data-onb="1"] .sheet{display:none}
+.tcards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.tcard{display:flex;flex-direction:column;gap:6px;text-align:left;padding:8px;min-height:150px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04);color:var(--text);font:inherit;cursor:pointer;transition:transform .15s,border-color .2s,box-shadow .2s}
+.tcard:active{transform:scale(.97)}.tcard b{font-size:14px;padding:0 4px}.tcard small{font-size:12px;color:var(--muted);padding:0 4px 4px}
+.tcard[aria-pressed=true],.seg .btn[aria-pressed=true]{border-color:var(--accent,var(--red));box-shadow:0 0 0 1px var(--accent,var(--red))}
+.tp{display:block;height:84px;border-radius:10px;position:relative;overflow:hidden}
+.tp i{position:absolute;inset:14px 12px;border-radius:10px}.tp i::after{content:"";position:absolute;left:10px;right:40%;bottom:10px;height:4px;border-radius:2px}
+.tp-crystal{background:radial-gradient(circle at 18% 22%,rgba(110,205,255,.85),transparent 55%),radial-gradient(circle at 92% 85%,rgba(200,238,255,.55),transparent 55%),#0a1a2e}
+.tp-crystal i{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45)}.tp-crystal i::after{background:linear-gradient(90deg,#fff,#7cd0ff)}
+.tp-eclipse{background:linear-gradient(135deg,#07080a,#150b10)}
+.tp-eclipse i{border:1px solid #3a3f4b;border-top:2px solid #d12b40;border-radius:3px;background:linear-gradient(150deg,#1a1d26,#0d0f14)}.tp-eclipse i::after{background:linear-gradient(90deg,#7d1f2d,#d12b40)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.seg.big .btn{min-height:64px;font-size:20px}
+.err{color:#ff8a98;font-size:13px;min-height:18px;margin-top:6px}
+#onb{position:fixed;inset:0;z-index:100;overflow:auto;display:flex;padding:calc(22px + env(safe-area-inset-top)) 20px calc(22px + env(safe-area-inset-bottom));background:radial-gradient(ellipse 90% 45% at 80% -8%,#3a1019,transparent 60%),radial-gradient(ellipse 70% 40% at 0 100%,#171b24,transparent 70%),#07080a;color:var(--text);transition:opacity .65s ease,transform .65s ease,filter .65s ease}
+#onb.leaving{opacity:0;transform:scale(1.06);filter:blur(8px);pointer-events:none}
+.onb-in{margin:auto;width:100%;max-width:440px}.onb-step{animation:pageIn .5s cubic-bezier(.2,.8,.2,1)}
+.onb h1{text-align:center;font:600 34px/1.1 Georgia,serif;letter-spacing:.2em;margin:0 0 10px;text-indent:.2em}.onb h2{font-size:22px;line-height:1.25;margin:0 0 8px}.onb h2.center,.onb p.center{text-align:center}
+.onb p{color:var(--muted);margin:0 0 16px;font-size:14px;line-height:1.55}.onb-tag{text-align:center}.onb-note{text-align:center;font-size:13px;color:var(--gold)!important}
+.onb-mark{display:block;width:140px;height:140px;margin:0 auto 20px;overflow:visible}
+.onb-mark circle{fill:none;stroke-width:2.5}.onb-mark .ring{stroke:var(--red);stroke-dasharray:327;filter:drop-shadow(0 0 7px var(--red));animation:onbDraw 1.7s cubic-bezier(.3,.7,.2,1) both}
+.onb-mark .ring2{stroke:var(--silver,#c9d0da);opacity:.4;stroke-dasharray:352;animation:onbDraw2 2.2s .2s cubic-bezier(.3,.7,.2,1) both}
+.onb-mark text{font:700 56px Georgia,serif;fill:var(--text);animation:onbFade 1s .9s both}
+@keyframes onbDraw{from{stroke-dashoffset:327}to{stroke-dashoffset:0}}@keyframes onbDraw2{from{stroke-dashoffset:-352}to{stroke-dashoffset:0}}@keyframes onbFade{from{opacity:0;transform:translateY(8px)}}
+.dots{display:flex;gap:6px;justify-content:center;margin-bottom:22px}.dots i{width:22px;height:4px;border-radius:2px;background:rgba(255,255,255,.2);transition:all .3s}.dots i.on{background:var(--accent,var(--red));width:36px}
+.onb .actions{display:flex;gap:10px;margin-top:20px}.onb .actions .btn.primary{flex:1}.onb .actions.col{flex-direction:column;align-items:stretch}
+.onb-link{background:none;border:0;color:var(--muted);text-decoration:underline;min-height:44px;font:inherit;cursor:pointer}
+#onb.noanim *,#onb.noanim *::before{animation:none!important;transition:none!important}
+html[lang=bn] *{letter-spacing:0!important;text-transform:none!important}
+html[lang=bn] body{font-family:var(--font,system-ui),"Noto Sans Bengali","Hind Siliguri",sans-serif}
+@keyframes crystalDrift{to{transform:translate3d(3%,2%,0) scale(1.06)}}
+html[data-theme=crystal]{--bg:#07111f;--panel:rgba(255,255,255,.1);--line:rgba(255,255,255,.2);--text:#f5f9ff;--muted:#bccbe0;--red:#5cc8ff;--red2:#9ad9ff;--accent:#8fd6ff;--silver:#e8f1fb;--gold:#ffd479;--font:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Noto Sans Bengali","Helvetica Neue",Arial,sans-serif}
+html[data-theme=crystal]{color-scheme:dark}
+html[data-theme=crystal] body{background:#07111f;color:var(--text);font-family:var(--font);letter-spacing:.005em}
+html[data-theme=crystal] body::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;background:radial-gradient(38% 32% at 14% 10%,rgba(92,200,255,.5),transparent 70%),radial-gradient(34% 28% at 90% 18%,rgba(190,230,255,.35),transparent 70%),radial-gradient(44% 36% at 72% 94%,rgba(60,210,220,.34),transparent 70%),radial-gradient(34% 28% at 6% 82%,rgba(130,170,255,.28),transparent 70%);animation:crystalDrift 26s ease-in-out infinite alternate}
+html[data-theme=crystal] h1,html[data-theme=crystal] h2,html[data-theme=crystal] h3,html[data-theme=crystal] .dname,html[data-theme=crystal] .pc-meta b,html[data-theme=crystal] .stat b,html[data-theme=crystal] .score,html[data-theme=crystal] .ring-num b,html[data-theme=crystal] .big,html[data-theme=crystal] .sigil,html[data-theme=crystal] .onb h1,html[data-theme=crystal] .onb h2,html[data-theme=crystal] .onb-mark text{font-family:var(--font)}
+html[data-theme=crystal] .hero h2{font:600 clamp(28px,7.4vw,46px)/1.08 var(--font);letter-spacing:-.025em}
+html[data-theme=crystal] .brand h1{letter-spacing:.14em;font-weight:600}
+html[data-theme=crystal] .card h3{font-size:17px;font-weight:600;letter-spacing:-.01em}
+html[data-theme=crystal] .eyebrow,html[data-theme=crystal] .kicker{color:#a8dcff;letter-spacing:.14em;font-weight:600}
+html[data-theme=crystal] .silver{background:linear-gradient(180deg,#fff,#cfe9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme=crystal] .crimson{background:linear-gradient(90deg,#8fe0ff,#d6f0ff 60%,#9ad0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme=crystal] .card,html[data-theme=crystal] .indexbox{background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.22);border-radius:26px;-webkit-backdrop-filter:blur(26px) saturate(1.7);backdrop-filter:blur(26px) saturate(1.7);box-shadow:0 10px 34px rgba(2,10,30,.38),inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(255,255,255,.07)}
+html[data-theme=crystal] .card::before{left:10%;right:10%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);opacity:.9}
+html[data-theme=crystal] .card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.13) 0,transparent 38%)}
+html[data-theme=crystal] .pcard{background:linear-gradient(150deg,rgba(255,255,255,.25),rgba(255,255,255,.07) 55%,rgba(140,200,255,.16));border:1px solid rgba(255,255,255,.3);border-radius:30px;-webkit-backdrop-filter:blur(28px) saturate(1.7);backdrop-filter:blur(28px) saturate(1.7);box-shadow:0 18px 44px rgba(2,10,30,.42),inset 0 1px 0 rgba(255,255,255,.5)}
+html[data-theme=crystal] .pcard::after{background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.16) 50%,transparent 60%)}
+html[data-theme=crystal] .top{background:rgba(10,22,44,.5);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);border-bottom:1px solid rgba(255,255,255,.16)}
+html[data-theme=crystal] .sigil{border:1px solid rgba(255,255,255,.4);border-radius:15px;color:#fff;font-weight:600;background:linear-gradient(145deg,rgba(255,255,255,.3),rgba(255,255,255,.08));box-shadow:0 4px 16px rgba(60,170,255,.35),inset 0 1px 0 rgba(255,255,255,.5)}
+html[data-theme=crystal] .stat,html[data-theme=crystal] .question,html[data-theme=crystal] .opt,html[data-theme=crystal] #radarRead,html[data-theme=crystal] .sheet .pn button,html[data-theme=crystal] .tcard{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.17);border-radius:18px}
+html[data-theme=crystal] .domain{border-bottom-color:rgba(255,255,255,.12)}
+html[data-theme=crystal] .empty{border-color:rgba(255,255,255,.26);border-radius:16px}
+html[data-theme=crystal] .tag{color:#d8eeff;border-color:rgba(255,255,255,.3);border-radius:999px}
+html[data-theme=crystal] .notice{background:rgba(255,212,121,.12);border-left-color:#ffd479;color:#ffe9b8;border-radius:12px}
+html[data-theme=crystal] .bar,html[data-theme=crystal] .progress{background:rgba(255,255,255,.16)}
+html[data-theme=crystal] .bar i,html[data-theme=crystal] .progress i{background:linear-gradient(90deg,#9ad9ff,#5cc8ff 60%,#e6f6ff)}
+html[data-theme=crystal] .btn,html[data-theme=crystal] .nav button{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.25);color:var(--text);border-radius:16px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+html[data-theme=crystal] .btn.primary{background:linear-gradient(180deg,#2189dc,#0f62b3);border-color:rgba(255,255,255,.42);color:#fff;box-shadow:0 6px 20px rgba(20,120,210,.45),inset 0 1px 0 rgba(255,255,255,.45)}
+html[data-theme=crystal] .nav button.active{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.45);color:#fff}
+html[data-theme=crystal] input[type=text],html[data-theme=crystal] input[type=number],html[data-theme=crystal] input[type=date],html[data-theme=crystal] input:not([type]),html[data-theme=crystal] textarea,html[data-theme=crystal] select{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:var(--text);border-radius:16px}
+html[data-theme=crystal] input::placeholder,html[data-theme=crystal] textarea::placeholder{color:rgba(225,238,255,.5)}
+html[data-theme=crystal] .choices span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:16px;color:#dbe9fa}
+html[data-theme=crystal] .choices input:checked+span{background:linear-gradient(180deg,#2189dc,#0f62b3);border-color:rgba(255,255,255,.5);color:#fff;box-shadow:0 0 16px rgba(80,180,255,.5)}
+html[data-theme=crystal] .opt:has(input:checked),html[data-theme=crystal] .tcard[aria-pressed=true],html[data-theme=crystal] .seg .btn[aria-pressed=true]{border-color:#9ad9ff;background:rgba(92,200,255,.2);box-shadow:0 0 0 1px #9ad9ff}
+html[data-theme=crystal] .ring-bg{stroke:rgba(255,255,255,.15)}
+html[data-theme=crystal] .ring-fg{filter:drop-shadow(0 0 6px rgba(92,200,255,.65))}
+html[data-theme=crystal] #rg stop:first-child{stop-color:#5cc8ff}
+html[data-theme=crystal] #rg stop:last-child{stop-color:#e6f6ff}
+html[data-theme=crystal] .rg,html[data-theme=crystal] .ra{stroke:rgba(255,255,255,.2)}
+html[data-theme=crystal] .rg:nth-of-type(4){stroke:rgba(255,255,255,.38)}
+html[data-theme=crystal] .rp{fill:rgba(92,200,255,.26);stroke:#a8e2ff;filter:drop-shadow(0 0 7px rgba(92,200,255,.6))}
+html[data-theme=crystal] .rd{fill:#fff;stroke:#5cc8ff}
+html[data-theme=crystal] .rd.on{fill:#5cc8ff;stroke:#fff}
+html[data-theme=crystal] .rl{fill:#cfdcef}
+html[data-theme=crystal] .rl.on{fill:#fff}
+html[data-theme=crystal] #radarRead b{color:#fff}
+html[data-theme=crystal] .bnav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));height:var(--bnav);padding-bottom:0;border:1px solid rgba(255,255,255,.26);border-radius:30px;background:rgba(14,28,52,.55);-webkit-backdrop-filter:blur(26px) saturate(1.7);backdrop-filter:blur(26px) saturate(1.7);box-shadow:0 12px 36px rgba(2,10,30,.5),inset 0 1px 0 rgba(255,255,255,.3)}
+html[data-theme=crystal] .bnav button{isolation:isolate;color:#c0cfe4}
+html[data-theme=crystal] .bnav button.active{color:#fff}
+html[data-theme=crystal] .bnav button.active::before{top:7px;bottom:7px;left:5px;right:5px;height:auto;z-index:-1;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.1));box-shadow:inset 0 1px 0 rgba(255,255,255,.42)}
+html[data-theme=crystal] .bnav button.active svg{stroke:#fff;filter:drop-shadow(0 0 5px rgba(140,215,255,.85))}
+html[data-theme=crystal] .sheet .pn{background:rgba(14,28,52,.68);-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6);border-top:1px solid rgba(255,255,255,.28);border-radius:30px 30px 0 0;padding-bottom:calc(var(--bnav) + 24px + env(safe-area-inset-bottom))}
+html[data-theme=crystal] .sheet .pn button.active{border-color:#9ad9ff;background:rgba(92,200,255,.22)}
+html[data-theme=crystal] .sheet .bd{background:rgba(3,8,22,.5)}
+html[data-theme=crystal] .toast{background:rgba(14,28,52,.75);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.28);border-radius:18px;bottom:calc(var(--bnav) + 24px + env(safe-area-inset-bottom))}
+html[data-theme=crystal] .wrap{padding-bottom:calc(var(--bnav) + 44px + env(safe-area-inset-bottom))}
+html[data-theme=crystal] #onb{background:radial-gradient(ellipse 80% 45% at 15% 0,rgba(92,200,255,.5),transparent 65%),radial-gradient(ellipse 70% 40% at 100% 100%,rgba(60,210,220,.35),transparent 70%),#07111f}
+html[data-theme=crystal] .onb-mark .ring{filter:drop-shadow(0 0 7px rgba(92,200,255,.8))}
+html[data-theme=crystal] .err{color:#ffb4bd}
+@media(prefers-reduced-motion:reduce){html[data-theme=crystal] body::before{animation:none}}
+@media(prefers-reduced-transparency:reduce){html[data-theme=crystal] .card,html[data-theme=crystal] .pcard,html[data-theme=crystal] .top,html[data-theme=crystal] .bnav,html[data-theme=crystal] .sheet .pn,html[data-theme=crystal] .toast{background:#142744;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html[data-theme=crystal] .card,html[data-theme=crystal] .pcard,html[data-theme=crystal] .top,html[data-theme=crystal] .bnav,html[data-theme=crystal] .sheet .pn,html[data-theme=crystal] .toast{background:#142744}}
