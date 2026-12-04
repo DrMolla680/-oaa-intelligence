@@ -1,1 +1,37 @@
-{"id":"./","name":"OAA Elite Personal System","short_name":"OAA","description":"Private personal assessment and development tracker. Works offline; data stays on your device.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#07111f","theme_color":"#07111f","lang":"en","categories":["education","productivity"],"icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icons/icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
+{
+  "id": "./",
+  "name": "OAA \u2014 Objective Assessment Platform",
+  "short_name": "OAA",
+  "description": "Measure. Analyse. Improve. Excel. Private offline personal assessment and development platform.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#060709",
+  "theme_color": "#060709",
+  "lang": "en",
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
